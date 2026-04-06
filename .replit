@@ -1,0 +1,58 @@
+modules = ["nodejs-20", "web", "postgresql-16"]
+run = "npm run dev"
+hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
+
+[nix]
+channel = "stable-24_05"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 5001
+externalPort = 3001
+
+[[ports]]
+localPort = 5002
+externalPort = 3002
+
+[env]
+PORT = "5000"
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["node", "./dist/index.cjs"]
+build = ["npm", "run", "build"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[agent]
+integrations = ["javascript_openai_ai_integrations:2.0.0"]
+
+[userenv]
+
+[userenv.shared]
+VITE_PAYPAL_CLIENT_ID = "AVb-vdntXqV2BkuZh8y0fcmWoIvExRSgDyk03eRdBk_Sn5z0Eb8jycE8Pyi7aRvuq7322uCu4-avkXRl"
+PAYPAL_CLIENT_ID = "AVb-vdntXqV2BkuZh8y0fcmWoIvExRSgDyk03eRdBk_Sn5z0Eb8jycE8Pyi7aRvuq7322uCu4-avkXRl"
+ADMIN_EMAIL = "Mohammadbarghouthi19@gmail.com"
+EMAIL_FROM = "Prism Translater <noreply@prismtranslater.com>"
